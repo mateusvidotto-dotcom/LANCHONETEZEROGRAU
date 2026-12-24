@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102d3c">
+  <meta name="description" content="Protótipo demonstrativo da experiência digital da Zero Grau: cardápio, delivery, retirada e reservas em Santo Inácio–PR.">
+  <title>Zero Grau — Protótipo de atendimento</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="prototype-strip"><span class="prototype-dot"></span> PROTÓTIPO INTERATIVO · NÃO RECEBE PEDIDOS REAIS</div>
+
+  <section class="welcome-screen" id="welcomeScreen" aria-label="Boas-vindas à Zero Grau">
+    <div class="welcome-glow welcome-glow-one" aria-hidden="true"></div>
+    <div class="welcome-glow welcome-glow-two" aria-hidden="true"></div>
+    <div class="welcome-content">
+      <span class="welcome-kicker">LANCHONETE &amp; RESTAURANTE · SANTO INÁCIO</span>
+      <div class="welcome-logo-wrap">
+        <img src="assets/images/logo-zero-grau.png" alt="Logotipo da Zero Grau" class="welcome-logo">
+      </div>
+      <p class="welcome-overline">É UM PRAZER RECEBER VOCÊ</p>
+      <h1>Seja bem-vindo à<br><span>Zero Grau.</span></h1>
+      <p class="welcome-subtitle">Seu momento. Seu sabor. Do seu jeito.</p>
+      <button class="welcome-enter" id="enterSite" type="button">Entrar no site <span aria-hidden="true">→</span></button>
+      <span class="welcome-prototype-note">APRESENTAÇÃO DO PROTÓTIPO · NÃO RECEBE PEDIDOS REAIS</span>
+    </div>
+    <div class="welcome-progress" aria-hidden="true"><span></span></div>
+  </section>
+
+  <header class="site-header" id="topo">
+    <div class="container header-inner">
+      <a class="brand" href="#topo" aria-label="Zero Grau, página inicial">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-name">ZERO<span>GRAU</span><small>LANCHONETE & RESTAURANTE</small></span>
+      </a>
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#como-pedir">Como pedir</a>
+        <a href="#restaurante">Restaurante</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <button class="button button-dark header-order" data-open-order>Montar pedido <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> SANTO INÁCIO · PARANÁ</div>
+          <h1>Seu momento.<br><em>Seu sabor.</em><br>Do seu jeito.</h1>
+          <p class="hero-description">Escolha o que vai pedir, diga como prefere receber e envie sua solicitação para a equipe da Zero Grau.</p>
+          <div class="hero-actions">
+            <a class="button button-accent" href="#cardapio">Explorar cardápio <span aria-hidden="true">↗</span></a>
+            <button class="button button-outline" data-open-order>Montar meu pedido</button>
+          </div>
+          <div class="hero-trust">
+            <span class="trust-icon">✓</span>
+            <span>Pedidos antecipados</span><i></i><span>Confirmação pelo WhatsApp</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Ilustração demonstrativa de uma refeição">
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          <div class="hero-tag tag-top"><span class="tag-icon">✦</span><span><b>Do seu jeito</b><small>Peça com praticidade</small></span></div>
+          <div class="food-stage">
+            <div class="food-shadow"></div>
+            <div class="food-plate"><div class="plate-rim"><div class="plate-food"><div class="food-rice"></div><div class="food-protein"></div><div class="food-greens"></div><div class="food-garnish garnish-a"></div><div class="food-garnish garnish-b"></div></div></div></div>
+            <div class="floating-food food-cup"><span>🥤</span></div>
+            <div class="floating-food food-fries"><span>🍟</span></div>
+            <div class="food-spark spark-a">✦</div><div class="food-spark spark-b">✳</div>
+          </div>
+          <div class="hero-tag tag-bottom"><span class="clock-icon">◷</span><span><b>11h às 14h</b><small>Período de entregas</small></span></div>
+          <div class="visual-note">VISUAL ILUSTRATIVO DO PROTÓTIPO</div>
+        </div>
+      </div>
+      <div class="hero-bottom-line"><div class="container hero-bottom-inner"><span>ATENDIMENTO DE SEGUNDA A SÁBADO</span><span class="bottom-divider"></span><span>DOMINGO: FECHADO</span><span class="bottom-scroll">ROLE PARA DESCOBRIR <b>↓</b></span></div></div>
+    </section>
+
+    <section class="service-section section-pad" id="como-pedir">
+      <div class="container">
+        <div class="section-heading split-heading">
+          <div><span class="section-kicker">VOCÊ ESCOLHE</span><h2>Como prefere<br><em>aproveitar?</em></h2></div>
+          <p>Três maneiras de aproveitar a Zero Grau. Escolha uma opção e monte sua solicitação com os detalhes que a equipe precisa.</p>
+        </div>
+        <div class="service-grid">
+          <button class="service-card service-delivery" data-mode="delivery">
+            <span class="service-number">01 / DELIVERY</span><span class="service-art art-delivery">⌂<i>✦</i></span>
+            <span class="service-card-title">Receber em casa</span><span class="service-card-desc">Informe o endereço, a região e o horário que deseja receber.</span><span class="service-link">Montar pedido <b>↗</b></span>
+          </button>
+          <button class="service-card service-pickup" data-mode="pickup">
+            <span class="service-number">02 / RETIRADA</span><span class="service-art art-pickup">▣<i>✦</i></span>
+            <span class="service-card-title">Buscar na Zero Grau</span><span class="service-card-desc">Escolha os produtos e indique quando pretende passar para retirar.</span><span class="service-link">Montar pedido <b>↗</b></span>
+          </button>
+          <button class="service-card service-dinein" data-mode="dinein">
+            <span class="service-number">03 / RESTAURANTE</span><span class="service-art art-dinein">⌁<i>✦</i></span>
+            <span class="service-card-title">Consumir no local</span><span class="service-card-desc">Antecipe porções e refeições ou solicite uma reserva de mesa.</span><span class="service-link">Fazer solicitação <b>↗</b></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section section-pad" id="cardapio">
+      <div class="container">
+        <div class="menu-head">
+          <div><span class="section-kicker">FEITO PARA ESCOLHER</span><h2>Um cardápio para<br><em>abrir o apetite.</em></h2></div>
+          <div class="menu-head-note"><span class="demo-label">CARDÁPIO DEMONSTRATIVO</span><p>Os nomes, imagens e valores abaixo são exemplos de interface. O cardápio oficial será inserido após conferência com a Zero Grau.</p></div>
+        </div>
+        <section class="saturday-feature" aria-labelledby="saturdayFeatureTitle">
+          <div class="saturday-feature-copy">
+            <span class="saturday-kicker">ESPECIAL DE SÁBADO</span>
+            <h3 id="saturdayFeatureTitle">Sábado é dia de <em>feijoada.</em></h3>
+            <p>O cardápio especial reúne marmitex de feijoada, feijoada pura e kits para compartilhar. Consulte as opções e escolha o que deseja solicitar.</p>
+            <div class="saturday-feature-meta"><span>Disponível aos sábados</span><span>Pedidos sujeitos à confirmação</span></div>
+            <button class="button button-dark" type="button" data-category="Feijoada de sábado">Ver cardápio de feijoada <span aria-hidden="true">↗</span></button>
+            <small class="saturday-price-note">Valores transcritos da arte enviada. Confirmar a tabela de tamanhos antes da publicação comercial.</small>
+          </div>
+          <figure class="saturday-poster">
+            <img src="assets/images/feijoada-sabado.webp" alt="Cardápio especial de feijoada de sábado da Zero Grau, com tamanhos de marmitex e kits de feijoada." loading="lazy">
+            <figcaption>Arte do cardápio enviada pela Zero Grau.</figcaption>
+          </figure>
+        </section>
+        <div class="menu-toolbar">
+          <div class="category-list" id="categoryList" role="group" aria-label="Filtrar categorias">
+            <button class="category-chip active" data-category="Todos">Todos</button>
+            <button class="category-chip" data-category="Marmitex">Marmitex</button>
+            <button class="category-chip" data-category="Refeições">Refeições</button>
+            <button class="category-chip" data-category="Porções">Porções</button>
+            <button class="category-chip" data-category="Lanches">Lanches</button>
+            <button class="category-chip" data-category="Bebidas">Bebidas</button>
+            <button class="category-chip" data-category="Feijoada de sábado">Feijoada de sábado</button>
+          </div>
+          <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Pesquisar no cardápio</span><input id="menuSearch" type="search" placeholder="Buscar produto..." autocomplete="off"></label>
+        </div>
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+        <div class="menu-foot"><span>✳</span><p>Não encontrou o que procura? Consulte a equipe sobre a disponibilidade de outros produtos.</p><button class="text-button" data-open-order>Falar sobre meu pedido ↗</button></div>
+      </div>
+    </section>
+
+    <section class="how-section section-pad">
+      <div class="container how-layout">
+        <div class="how-intro"><span class="section-kicker">SEM COMPLICAÇÃO</span><h2>Da escolha<br>à <em>confirmação.</em></h2><p>Você organiza tudo pelo site. A equipe confere as informações e responde pelo WhatsApp para confirmar a solicitação.</p><button class="button button-accent" data-open-order>Começar agora <span>↗</span></button></div>
+        <div class="how-steps">
+          <article class="how-step"><span class="step-index">01</span><div><h3>Escolha seus produtos</h3><p>Explore as categorias e adicione os itens ao seu pedido.</p></div><span class="step-symbol">＋</span></article>
+          <article class="how-step"><span class="step-index">02</span><div><h3>Conte como deseja receber</h3><p>Delivery, retirada ou consumo no restaurante. Informe horário e detalhes necessários.</p></div><span class="step-symbol">⌂</span></article>
+          <article class="how-step"><span class="step-index">03</span><div><h3>Revise e envie pelo WhatsApp</h3><p>Uma mensagem organizada será preparada para você conferir e enviar.</p></div><span class="step-symbol">↗</span></article>
+          <article class="how-step"><span class="step-index">04</span><div><h3>Aguarde a confirmação</h3><p>A equipe verifica disponibilidade, horário, endereço e valor final antes de confirmar.</p></div><span class="step-symbol">✓</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="restaurant-section section-pad" id="restaurante">
+      <div class="container restaurant-layout">
+        <div class="restaurant-visual"><div class="restaurant-circle"><span>ZERO<br>GRAU</span><small>LANCHONETE & RESTAURANTE</small></div><div class="restaurant-table"><span>🍽️</span><span>🥤</span><span>✦</span></div><div class="restaurant-stamp">BOM TE VER<br>POR AQUI</div></div>
+        <div class="restaurant-copy"><span class="section-kicker">A EXPERIÊNCIA TAMBÉM É NO LOCAL</span><h2>Seu lugar à mesa<br><em>começa aqui.</em></h2><p>Vai reunir a família ou encontrar os amigos? Você pode solicitar uma mesa e, se desejar, antecipar os produtos que gostaria de consumir quando chegar.</p><div class="restaurant-features"><div><b>01</b><span>Solicite uma mesa</span></div><div><b>02</b><span>Informe pessoas e horário</span></div><div><b>03</b><span>Adiante seu pedido, se quiser</span></div></div><button class="button button-dark" data-mode="dinein">Solicitar mesa ou pedido <span>↗</span></button><p class="small-note">A reserva e os produtos dependem da confirmação da equipe.</p></div>
+      </div>
+    </section>
+
+    <section class="hours-section section-pad">
+      <div class="container hours-layout">
+        <div><span class="section-kicker">PLANEJE SEU PEDIDO</span><h2>Horários de<br><em>atendimento.</em></h2><p>Você pode enviar uma solicitação antecipadamente. O horário desejado será conferido pela equipe.</p></div>
+        <div class="hours-card">
+          <div class="hours-row"><span>Segunda a sábado</span><b>11h — 14h</b></div>
+          <div class="hours-row"><span>Domingo</span><b class="closed-text">Fechado</b></div>
+          <div class="hours-callout"><span>◷</span><p><b>Entregas a partir das 11h</b><small>Solicitações podem ser enviadas antes. Horário sujeito à confirmação.</small></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section section-pad" id="duvidas">
+      <div class="container faq-layout">
+        <div><span class="section-kicker">PODEMOS AJUDAR?</span><h2>Ficou com<br><em>alguma dúvida?</em></h2><p>Veja respostas rápidas sobre pedidos, entregas, pagamentos e reservas.</p><button class="text-button" data-open-order>Montar uma solicitação ↗</button></div>
+        <div class="faq-list" id="faqList">
+          <details><summary>Posso fazer meu pedido antes das 11h?<span>＋</span></summary><p>Sim. O site permite preparar uma solicitação antecipada. As entregas começam às 11h e o horário solicitado precisa ser confirmado pela equipe.</p></details>
+          <details><summary>Meu pedido fica confirmado quando envio pelo WhatsApp?<span>＋</span></summary><p>Não. O envio é uma solicitação. A equipe confere os detalhes e responde pelo WhatsApp para confirmar disponibilidade, horário e valor final.</p></details>
+          <details><summary>Quais são as taxas de entrega?<span>＋</span></summary><p>As informações fornecidas para este protótipo são: Santo Inácio, R$ 3,00; Condomínio Oasis, R$ 5,00. Santa Inês precisa de confirmação da equipe e não tem taxa definitiva cadastrada.</p></details>
+          <details><summary>Posso pagar em dinheiro e pedir troco?<span>＋</span></summary><p>No fluxo demonstrativo de delivery, sim. Ao escolher dinheiro, o formulário pergunta se precisa de troco e para qual valor.</p></details>
+          <details><summary>Posso solicitar uma mesa?<span>＋</span></summary><p>Sim. É possível enviar uma solicitação com data, horário e quantidade de pessoas. A reserva depende da confirmação da equipe.</p></details>
+          <details><summary>O que acontece se um produto estiver indisponível?<span>＋</span></summary><p>A equipe deverá informar a indisponibilidade e combinar uma alternativa ou a atualização do pedido antes da confirmação.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container final-cta-inner"><div><span class="section-kicker">A ZERO GRAU ESTÁ AQUI</span><h2>Vamos montar<br><em>seu pedido?</em></h2></div><button class="button button-accent button-large" data-open-order>Começar meu pedido <span>↗</span></button><div class="cta-decoration">✳</div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contato">
+    <div class="container footer-main">
+      <div class="footer-brand"><a class="brand brand-footer" href="#topo"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">ZERO<span>GRAU</span><small>LANCHONETE & RESTAURANTE</small></span></a><p>Uma experiência de atendimento simples, organizada e do seu jeito.</p></div>
+      <div class="footer-column"><b>NAVEGUE</b><a href="#cardapio">Cardápio</a><a href="#como-pedir">Como pedir</a><a href="#restaurante">Restaurante</a><a href="#duvidas">Dúvidas frequentes</a></div>
+      <div class="footer-column"><b>ATENDIMENTO</b><span>Segunda a sábado</span><span>Entregas: 11h às 14h</span><span>Domingo: fechado</span><button class="footer-link" data-open-order>Montar solicitação ↗</button></div>
+      <div class="footer-column"><b>INFORMAÇÕES</b><button class="footer-link" data-policy="privacy">Privacidade</button><button class="footer-link" data-policy="terms">Condições de atendimento</button><button class="footer-link" data-policy="cancellation">Cancelamentos e reembolsos</button><span class="pending-info">Endereço e telefone oficial pendentes de cadastro.</span></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> Zero Grau · Protótipo demonstrativo</span><span>Desenvolvido para validação da experiência digital.</span></div>
+  </footer>
+
+  <div class="floating-cart" id="floatingCart" hidden><button id="openCart"><span class="cart-icon">▢</span><span><b>Seu pedido</b><small><span id="floatingCount">0</span> itens</small></span><strong id="floatingSubtotal">R$ 0,00</strong><span class="cart-arrow">↗</span></button></div>
+
+  <div class="modal-backdrop" id="orderModal" hidden>
+    <section class="order-modal" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+      <div class="modal-topbar"><div><span class="section-kicker">ZERO GRAU · PROTÓTIPO</span><h2 id="orderTitle">Monte sua <em>solicitação.</em></h2></div><button class="icon-button" data-close-modal aria-label="Fechar">×</button></div>
+      <div class="modal-progress"><span id="progressFill"></span></div>
+      <div class="order-content" id="orderContent"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </section>
+  </div>
+
+  <div class="drawer-backdrop" id="cartBackdrop" hidden>
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="drawer-heading"><div><span class="section-kicker">SEU PEDIDO</span><h2 id="cartTitle">Sua seleção.</h2></div><button class="icon-button" id="closeCart" aria-label="Fechar carrinho">×</button></div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-drawer-bottom"><div class="cart-total-line"><span>Subtotal estimado</span><b id="cartSubtotal">R$ 0,00</b></div><button class="button button-accent button-full" id="continueOrder">Continuar <span>↗</span></button><p>Valores e itens são demonstrativos neste protótipo.</p></div>
+    </aside>
+  </div>
+
+  <div class="modal-backdrop" id="messageModal" hidden>
+    <section class="message-modal" role="dialog" aria-modal="true" aria-labelledby="messageTitle">
+      <div class="modal-topbar"><div><span class="section-kicker">REVISÃO FINAL</span><h2 id="messageTitle">Confira sua <em>solicitação.</em></h2></div><button class="icon-button" data-close-message aria-label="Fechar">×</button></div>
+      <div class="message-warning"><span>!</span><p><b>Mensagem de teste do protótipo.</b> O WhatsApp será aberto com o texto preenchido e um aviso de que não é um pedido real. Nada é enviado automaticamente: só haverá envio se você tocar em Enviar dentro do WhatsApp. Use dados fictícios neste teste.</p></div>
+      <pre class="message-preview" id="messagePreview"></pre>
+      <div class="message-actions"><a class="button button-accent" id="openWhatsAppTest" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir WhatsApp (teste) <span>↗</span></a><button class="button button-outline-dark" id="copyMessage">Copiar mensagem <span>▣</span></button><button class="button button-outline-dark" data-close-message>Voltar</button></div>
+      <p class="message-footnote" id="copyFeedback" role="status" aria-live="polite">WhatsApp de teste ainda não configurado.</p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="policyModal" hidden>
+    <section class="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policyTitle"><div class="modal-topbar"><div><span class="section-kicker">INFORMAÇÕES</span><h2 id="policyTitle">Informações <em>importantes.</em></h2></div><button class="icon-button" data-close-policy aria-label="Fechar">×</button></div><div id="policyContent" class="policy-content"></div><div class="policy-bottom"><button class="button button-dark" data-close-policy>Entendi</button></div></section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
