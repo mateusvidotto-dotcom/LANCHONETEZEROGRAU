@@ -13,7 +13,9 @@
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <div class="prototype-strip"><span class="prototype-dot"></span> PROTÓTIPO INTERATIVO · NÃO RECEBE PEDIDOS REAIS</div>
+  <div class="prototype-strip"><span class="prototype-dot">
+    
+  </span> PROTÓTIPO INTERATIVO · NÃO RECEBE PEDIDOS REAIS</div>
 
   <section class="welcome-screen" id="welcomeScreen" aria-label="Boas-vindas à Zero Grau">
     <div class="welcome-glow welcome-glow-one" aria-hidden="true"></div>
@@ -29,7 +31,8 @@
       <button class="welcome-enter" id="enterSite" type="button">Entrar no site <span aria-hidden="true">→</span></button>
       <span class="welcome-prototype-note">APRESENTAÇÃO DO PROTÓTIPO · NÃO RECEBE PEDIDOS REAIS</span>
     </div>
-    <div class="welcome-progress" aria-hidden="true"><span></span></div>
+    <div class="welcome-progress" aria-hidden="true"><span>
+    </span></div>
   </section>
 
   <header class="site-header" id="topo">
@@ -49,7 +52,7 @@
       <button class="button button-dark header-order" data-open-order>Montar pedido <span aria-hidden="true">↗</span></button>
     </div>
   </header>
-
+  
   <main id="conteudo">
     <section class="hero" id="inicio">
       <div class="hero-grid-bg" aria-hidden="true"></div>
@@ -69,7 +72,10 @@
         </div>
         <div class="hero-visual" aria-label="Ilustração demonstrativa de uma refeição">
           <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-          <div class="hero-tag tag-top"><span class="tag-icon">✦</span><span><b>Do seu jeito</b><small>Peça com praticidade</small></span></div>
+          <div class="hero-tag tag-top"><span class="tag-icon">✦</span><span>
+            <b>Do seu jeito</b>
+            <small>Peça com praticidade</small>
+          </span></div>
           <div class="food-stage">
             <div class="food-shadow"></div>
             <div class="food-plate"><div class="plate-rim"><div class="plate-food"><div class="food-rice"></div><div class="food-protein"></div><div class="food-greens"></div><div class="food-garnish garnish-a"></div><div class="food-garnish garnish-b"></div></div></div></div>
@@ -93,15 +99,22 @@
         <div class="service-grid">
           <button class="service-card service-delivery" data-mode="delivery">
             <span class="service-number">01 / DELIVERY</span><span class="service-art art-delivery">⌂<i>✦</i></span>
-            <span class="service-card-title">Receber em casa</span><span class="service-card-desc">Informe o endereço, a região e o horário que deseja receber.</span><span class="service-link">Montar pedido <b>↗</b></span>
+            <span class="service-card-title">Receber em casa</span>
+            <span class="service-card-desc">Informe o endereço, a região e o horário que deseja receber.</span>
+            <span class="service-link">Montar pedido <b>↗</b></span>
           </button>
           <button class="service-card service-pickup" data-mode="pickup">
             <span class="service-number">02 / RETIRADA</span><span class="service-art art-pickup">▣<i>✦</i></span>
-            <span class="service-card-title">Buscar na Zero Grau</span><span class="service-card-desc">Escolha os produtos e indique quando pretende passar para retirar.</span><span class="service-link">Montar pedido <b>↗</b></span>
+            <span class="service-card-title">Buscar na Zero Grau</span>
+            <span class="service-card-desc">Escolha os produtos e indique quando pretende passar para retirar.</span>
+            <span class="service-link">Montar pedido <b>↗</b></span>
           </button>
           <button class="service-card service-dinein" data-mode="dinein">
-            <span class="service-number">03 / RESTAURANTE</span><span class="service-art art-dinein">⌁<i>✦</i></span>
-            <span class="service-card-title">Consumir no local</span><span class="service-card-desc">Antecipe porções e refeições ou solicite uma reserva de mesa.</span><span class="service-link">Fazer solicitação <b>↗</b></span>
+            <span class="service-number">03 / RESTAURANTE</span>
+            <span class="service-art art-dinein">⌁<i>✦</i></span>
+            <span class="service-card-title">Consumir no local</span>
+            <span class="service-card-desc">Antecipe porções e refeições ou solicite uma reserva de mesa.</span>
+            <span class="service-link">Fazer solicitação <b>↗</b></span>
           </button>
         </div>
       </div>
@@ -233,7 +246,11 @@
   </div>
 
   <div class="modal-backdrop" id="policyModal" hidden>
-    <section class="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policyTitle"><div class="modal-topbar"><div><span class="section-kicker">INFORMAÇÕES</span><h2 id="policyTitle">Informações <em>importantes.</em></h2></div><button class="icon-button" data-close-policy aria-label="Fechar">×</button></div><div id="policyContent" class="policy-content"></div><div class="policy-bottom"><button class="button button-dark" data-close-policy>Entendi</button></div></section>
+    <section class="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policyTitle"><div class="modal-topbar"><div><span class="section-kicker">INFORMAÇÕES</span>
+      <h2 id="policyTitle">Informações <em>importantes.</em></h2></div><button class="icon-button" data-close-policy aria-label="Fechar">×</button></div>
+      <div id="policyContent" class="policy-content"></div>
+      <div class="policy-bottom"><button class="button button-dark" data-close-policy>Entendi</button></div>
+    </section>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
