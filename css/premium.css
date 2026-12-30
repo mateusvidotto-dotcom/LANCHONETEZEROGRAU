@@ -1,0 +1,232 @@
+/* ZERO GRAU — camada visual premium. Mantém a estrutura e os fluxos existentes. */
+:root{
+  --navy:#173b2c;
+  --navy-2:#24513b;
+  --blue:#e5ead8;
+  --blue-soft:#f2f0e4;
+  --ice:#f4f0e4;
+  --paper:#fbf7ed;
+  --ink:#1c211b;
+  --muted:#73786a;
+  --line:#e1d8c5;
+  --orange:#e9bf34;
+  --orange-dark:#bb2b27;
+  --green:#40633b;
+  --white:#fffdf8;
+  --shadow:0 24px 70px rgba(25,42,27,.13);
+  --radius:22px;
+  --font:'DM Sans',system-ui,sans-serif;
+  --display:'Manrope','Arial',sans-serif;
+}
+html{scroll-padding-top:104px}
+body{background:var(--paper);color:var(--ink)}
+.prototype-strip{height:30px;background:#10291f;color:#f4e4b2;font-size:9px;letter-spacing:.16em}
+.prototype-dot{background:var(--orange);box-shadow:0 0 0 4px #e9bf3426}
+.site-header{background:rgba(251,247,237,.94);border-bottom-color:#d9cfba;box-shadow:0 6px 24px #18291b08}
+.brand{min-width:220px;gap:12px}
+.brand-logo-frame{width:55px;height:55px;flex:0 0 55px;border-radius:50%;overflow:hidden;display:block;background:#10291f;border:2px solid #bf2c2b;box-shadow:0 4px 14px #12251d20}
+.brand-logo{width:100%;height:100%;display:block;object-fit:contain;padding:0;background:transparent}
+.brand-name{font-family:var(--display);font-size:17px;font-weight:900;letter-spacing:.045em;color:#193c2d}
+.brand-name>span{color:#b82b27}
+.brand-name small{color:#7c7968;font-size:7px;letter-spacing:.17em}
+.brand-footer .brand-logo-frame{width:59px;height:59px;flex-basis:59px}
+.brand-footer .brand-name{color:#fff8e8}
+.brand-footer .brand-name small{color:#c4bda9}
+.main-nav a{color:#56624f}
+.main-nav a:hover{color:var(--orange-dark)}
+.button-dark{background:#183c2d;color:#fffaf0}
+.button-dark:hover{background:#28513c;box-shadow:0 10px 26px #193a2b2b}
+.button-accent{background:#e7bd34;color:#1d291c;box-shadow:0 7px 18px #dcae2930}
+.button-accent:hover{background:#f0ce59;color:#1c2a1e}
+.button-outline-dark{border-color:#c9c0aa;color:#1d3e2e}
+.button:focus-visible,.icon-button:focus-visible,.category-chip:focus-visible,.service-card:focus-visible{outline-color:#c52e2b}
+.hero{background:radial-gradient(ellipse at 82% 25%,#315b3d 0%,transparent 37%),linear-gradient(120deg,#0e241b 0%,#173b2c 58%,#1e4431 100%)}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 0 60%,#d1a8320b 60% 60.2%,transparent 60.2%),radial-gradient(ellipse at 0 100%,#9f2b2720,transparent 40%)}
+.hero-grid-bg{opacity:.11;background-image:linear-gradient(90deg,transparent 49.6%,#e7d99b 50%,transparent 50.4%),linear-gradient(transparent 49.6%,#e7d99b 50%,transparent 50.4%)}
+.eyebrow,.section-kicker{color:#b8c98e}
+.eyebrow-line{background:var(--orange)}
+.hero h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.045em}
+.hero h1 em{color:#f0c94d}
+.hero-description{color:#e0e2d4}
+.hero-trust{color:#c5d0b7}
+.trust-icon{color:#f0cf54;border-color:#d8bf54}
+.hero-tag{background:#fff9e8;color:#203c2d;box-shadow:0 15px 36px #06180e66}
+.tag-icon,.clock-icon{background:#f3e9c7;color:#a72b25}
+.hero-orbit{border-color:#e7ce7a35}
+.food-plate{box-shadow:12px 25px 28px #06180e8c,inset -7px -9px 17px #909c9770,inset 7px 8px 14px white}
+.hero-bottom-inner{color:#d5d8c6}
+.bottom-divider{background:#e9d98d45}
+.bottom-scroll b{color:#f0c94d}
+.section-heading h2,.menu-head h2,.how-intro h2,.restaurant-copy h2,.hours-layout h2,.faq-layout h2,.final-cta h2{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.045em}
+.section-heading h2 em,.menu-head h2 em,.how-intro h2 em,.restaurant-copy h2 em,.hours-layout h2 em,.faq-layout h2 em{color:#a52d27}
+.section-heading>p{color:#6f7466}
+.service-section{background:#fbf7ed}
+.service-card{background:#fffdf7;border-color:#ded5c2;box-shadow:0 5px 18px #273b2510}
+.service-card:hover{border-color:#c8ad56;box-shadow:0 20px 42px #243a251b}
+.service-number{color:#967d35}
+.art-delivery{background:#e8eddd;color:#345d3a}
+.art-pickup{background:#f8e7df;color:#b62d29}
+.art-dinein{background:#f5edcf;color:#987a28}
+.service-card-title{color:#173b2c}
+.service-card-desc{color:#73776a}
+.service-link{color:#31533a}
+.service-link b{color:#b42c27}
+.menu-section{background:#f0eadb}
+.menu-head-note p{color:#6e7566}
+.demo-label{background:#f8e8c4;color:#895b11;border:1px solid #e8d18b}
+.menu-toolbar{align-items:flex-start}
+.category-chip{border-color:#d8cdb7;color:#59614f;background:#fffaf1}
+.category-chip:hover,.category-chip.active{background:#1b412f;border-color:#1b412f;color:#fff8e7}
+.search-box{border-color:#d8cdb7;background:#fffdf8;color:#526549}
+.search-box input{color:#173b2c}
+.product-card{background:#fffdf8;border-color:#e1d7c3;box-shadow:0 5px 20px #1c2d1a0b}
+.product-card:hover{box-shadow:0 22px 42px #1a301d20}
+.product-art:before{background:#ffffff70}
+.product-info h3{color:#193c2d}
+.product-info p{color:#73776c}
+.product-category{color:#65814e}
+.product-price{color:#1b3d2c}
+.add-product{background:#1a412f;color:#fff9e8}
+.add-product:hover{background:#bf2f29;color:white}
+.menu-foot{border-color:#d8cdb7}
+.menu-foot>span{color:#b82d28}
+.menu-foot p{color:#6c7567}
+.text-button{color:#315a38}
+.text-button:hover{color:#b42c27}
+.how-section{background:#fffdf7}
+.how-step{border-color:#e4dccb}
+.step-index{color:#ae9b5d}
+.how-step h3{color:#1b3d2c}
+.how-step p{color:#72776a}
+.step-symbol{background:#f3eccf;color:#a52f29}
+.restaurant-section{background:#e8eddf}
+.restaurant-visual{background:radial-gradient(circle at 48% 40%,#305c3a,#122d21 70%);border:1px solid #b8c49e}
+.restaurant-visual:before,.restaurant-visual:after{border-color:#e6d28e3b}
+.restaurant-circle{background:#f5e9cb;box-shadow:0 20px 35px #061c2866,inset 0 0 0 12px #fff8e8,inset 0 0 0 14px #d4c2a5}
+.restaurant-circle span{color:#163d2d}
+.restaurant-circle small{color:#786b50}
+.restaurant-stamp{border-color:#edcf67;color:#f2d875}
+.restaurant-features div{color:#52624b}
+.restaurant-features b{background:#f7f0d9;color:#a62d28}
+.hours-section{background:#fffdf7}
+.hours-card{background:#f1eddf;border-color:#dfd5c2}
+.hours-row{border-color:#ddd2bc;color:#5f6857}
+.hours-row b{color:#173b2c}
+.hours-row .closed-text{color:#b02b26}
+.hours-callout{background:#e3ead6}
+.hours-callout>span{color:#a52e28}
+.hours-callout b{color:#2f5437}
+.faq-section{background:#f3eddf}
+.faq-list{border-color:#ded3bd}
+.faq-list details{border-color:#ded3bd}
+.faq-list summary{color:#1a3c2b}
+.faq-list summary span{color:#aa302a}
+.faq-list details p{color:#6d7568}
+.final-cta{background:radial-gradient(ellipse at 80% 50%,#31573b,#142d21 72%);border-top:1px solid #e6d28d25}
+.final-cta .section-kicker{color:#e4c455}
+.final-cta h2 em{color:#f0ca4b}
+.cta-decoration{color:#e7c84b0c}
+.site-footer{background:#101e17;color:#fff7e5}
+.footer-column>b{color:#e4c25a}
+.footer-column a,.footer-column>span,.footer-link{color:#c0c2ac}
+.pending-info{color:#9eaa91!important}
+.footer-bottom{border-color:#ffffff1d;color:#aab29e}
+.prototype-strip + .welcome-screen{background:radial-gradient(ellipse at 50% 38%,#284a33 0%,#13291e 50%,#09120d 100%)}
+.welcome-glow-one{background:#c22b2929}
+.welcome-glow-two{background:#e7bd3420}
+.welcome-kicker{color:#e7c75e}
+.welcome-logo-wrap{background:linear-gradient(145deg,#f0ca53,#bd2927 58%,#173b2c);box-shadow:0 0 0 8px #ffffff09,0 17px 50px #0008}
+.welcome-overline{color:#efd36c}
+.welcome-content h1 span{color:#efca4e}
+.welcome-subtitle{color:#e3e1cf}
+.welcome-enter{background:#e8bf3c;color:#172a1c}
+.welcome-enter:hover{background:#f4d66a}
+.welcome-prototype-note{color:#b6c0a6}
+.order-modal,.message-modal,.policy-modal,.cart-drawer{background:#fffaf0;color:#1d2d20}
+.modal-topbar h2{color:#183b2c;font-family:Georgia,'Times New Roman',serif}
+.modal-topbar h2 em{color:#a52e29}
+.modal-progress{background:#e9e0cc}
+.modal-progress span{background:linear-gradient(90deg,#173b2c,#e2bb35)}
+.flow-title{color:#173b2c}
+.flow-description,.form-help{color:#73796b}
+.form-field label,.field-label{color:#334a35}
+.form-field input,.form-field select,.form-field textarea{background:#fffdf7;border-color:#d9cfba;color:#1c3021}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:#a28b38;box-shadow:0 0 0 3px #e7c64b2e}
+.radio-card{border-color:#d9cfba;background:#fffdf7;color:#39513c}
+.radio-card:has(input:checked){border-color:#bba13c;background:#f8f1d9}
+.inline-alert{background:#f8eddb;color:#7a552b;border-color:#e6d3a5}
+.inline-alert.info{background:#e9efdf;color:#45623c;border-color:#d3dfc3}
+.review-card{background:#f6f1e4;border-color:#e2d7c1}
+.review-card h4{color:#254a31}
+.review-row{border-color:#e3dac8;color:#63705d}
+.review-row b{color:#243c29}
+.review-total{color:#193d2b}
+.message-warning{background:#f9ead1}
+.message-warning p{color:#73552d}
+.message-preview{background:#f2eddf;border-color:#dfd4bf;color:#344b35}
+.policy-content{color:#697362}
+.policy-content h3{color:#1c402d}
+.policy-content .policy-placeholder{background:#f8ead3;color:#765832}
+.toast{background:#173b2c;color:#fff7e5}
+.drawer-heading h2{color:#173b2c}
+.cart-item{border-color:#e4dbc9}
+.cart-item-art{background:#ede8d9}
+.cart-total-line{color:#193c2c}
+
+/* Destaque visual do cardápio de bebidas enviado pela empresa. */
+.beverage-feature{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(280px,440px);gap:clamp(24px,5vw,64px);align-items:center;margin:0 0 46px;padding:clamp(22px,3.5vw,42px);border-radius:24px;background:linear-gradient(125deg,#142d20 0%,#1e432d 65%,#2b4b30 100%);color:#fff8e6;overflow:hidden;position:relative;box-shadow:0 25px 58px #18302120}
+.beverage-feature:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;background:radial-gradient(circle at 0 0,#e7bf4330,transparent 36%),linear-gradient(145deg,transparent 62%,#a72d2822)}
+.beverage-feature-copy{position:relative;z-index:1;padding:8px 0}
+.beverage-kicker{display:inline-flex;padding:7px 11px;border-radius:99px;background:#e7bf3a;color:#1b2d1f;font-size:8px;font-weight:900;letter-spacing:.16em}
+.beverage-feature h3{margin:18px 0 13px;font:700 clamp(34px,4.3vw,52px)/.98 Georgia,'Times New Roman',serif;letter-spacing:-.045em;color:#fff9e9}
+.beverage-feature h3 em{font-style:normal;color:#efc94e}
+.beverage-feature-copy>p{max-width:410px;color:#d6decb;font-size:12px;line-height:1.85;margin-bottom:20px}
+.beverage-volume-list{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 24px}
+.beverage-volume-list span{border:1px solid #e8d99b52;border-radius:99px;padding:7px 10px;color:#f4e4b2;font-size:9px;font-weight:700}
+.beverage-confirm-note{display:block;max-width:410px;margin-top:13px;color:#c1c9b5;font-size:8px;line-height:1.65}
+.beverage-poster{position:relative;z-index:1;margin:0;padding:10px;background:#f3e5c6;border:1px solid #e9cb6d;border-radius:15px;box-shadow:0 18px 44px #070e0957;transform:rotate(1deg)}
+.beverage-poster img{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;border-radius:8px}
+.beverage-poster figcaption{padding:8px 4px 1px;text-align:center;color:#625338;font-size:8px}
+.product-card .menu-source-tag{background:#f4edcf;color:#68551b}
+.product-card .product-price small{color:#9a7c31}
+.product-card:has(.product-category){transition:transform .25s,box-shadow .25s,border-color .25s}
+#productGrid{scroll-margin-top:115px}
+
+@media(max-width:980px){
+  .brand{min-width:190px}
+  .brand-logo-frame{width:49px;height:49px;flex-basis:49px}
+  .beverage-feature{grid-template-columns:minmax(220px,.9fr) minmax(260px,.8fr);gap:24px}
+}
+@media(max-width:760px){
+  html{scroll-padding-top:82px}
+  .site-header{height:72px}
+  .brand{gap:9px}
+  .brand-logo-frame{width:44px;height:44px;flex-basis:44px}
+  .brand-name{font-size:14px;letter-spacing:.025em}
+  .brand-name small{font-size:5.8px;letter-spacing:.11em}
+  .main-nav{background:#fbf7ed;border-color:#ded4c1}
+  .main-nav a{border-color:#e6ddca}
+  .hero{background:radial-gradient(ellipse at 85% 48%,#315a3b 0%,transparent 44%),linear-gradient(145deg,#10291f,#1a3c2c)}
+  .hero h1{font-family:Georgia,'Times New Roman',serif}
+  .section-heading h2,.menu-head h2,.how-intro h2,.restaurant-copy h2,.hours-layout h2,.faq-layout h2{font-family:Georgia,'Times New Roman',serif}
+  .saturday-feature{background:linear-gradient(135deg,#153323,#203f2b 70%,#592522)}
+  .beverage-feature{grid-template-columns:1fr;gap:22px;padding:20px;margin-bottom:27px}
+  .beverage-feature h3{font-size:39px}
+  .beverage-feature-copy>p{font-size:11px}
+  .beverage-poster{width:min(100%,430px);justify-self:center;transform:none}
+  .beverage-poster img{max-height:540px}
+  .beverage-volume-list span{font-size:8px;padding:7px 9px}
+  .hours-card{background:#f1eddf}
+  .restaurant-visual{background:radial-gradient(circle at 48% 40%,#305c3a,#122d21 70%)}
+  .final-cta{background:linear-gradient(120deg,#11291e,#1a3c2c)}
+}
+@media(max-width:390px){
+  .brand-logo-frame{width:40px;height:40px;flex-basis:40px}
+  .brand-name{font-size:12px}
+  .brand-name small{font-size:5.1px}
+  .beverage-feature{padding:16px}
+  .beverage-kicker{font-size:7px}
+}
+@media(prefers-reduced-motion:reduce){
+  .beverage-poster{transform:none}
+}

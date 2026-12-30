@@ -3,19 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102d3c">
+  <meta name="theme-color" content="#183b2d">
+  <meta property="og:title" content="Zero Grau — Lanchonete & Restaurante">
+  <meta property="og:description" content="Conheça o cardápio, feijoada de sábado, bebidas e opções de atendimento da Zero Grau em Santo Inácio–PR.">
+  <meta property="og:type" content="website">
   <meta name="description" content="Protótipo demonstrativo da experiência digital da Zero Grau: cardápio, delivery, retirada e reservas em Santo Inácio–PR.">
-  <title>Zero Grau — Protótipo de atendimento</title>
+  <title>Zero Grau | Lanchonete & Restaurante — Protótipo</title>
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" href="assets/images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/premium.css">
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <div class="prototype-strip"><span class="prototype-dot">
-    
-  </span> PROTÓTIPO INTERATIVO · NÃO RECEBE PEDIDOS REAIS</div>
+  <div class="prototype-strip"><span class="prototype-dot"></span> PROTÓTIPO INTERATIVO · NÃO RECEBE PEDIDOS REAIS</div>
 
   <section class="welcome-screen" id="welcomeScreen" aria-label="Boas-vindas à Zero Grau">
     <div class="welcome-glow welcome-glow-one" aria-hidden="true"></div>
@@ -31,15 +35,14 @@
       <button class="welcome-enter" id="enterSite" type="button">Entrar no site <span aria-hidden="true">→</span></button>
       <span class="welcome-prototype-note">APRESENTAÇÃO DO PROTÓTIPO · NÃO RECEBE PEDIDOS REAIS</span>
     </div>
-    <div class="welcome-progress" aria-hidden="true"><span>
-    </span></div>
+    <div class="welcome-progress" aria-hidden="true"><span></span></div>
   </section>
 
   <header class="site-header" id="topo">
     <div class="container header-inner">
       <a class="brand" href="#topo" aria-label="Zero Grau, página inicial">
-        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="brand-name">ZERO<span>GRAU</span><small>LANCHONETE & RESTAURANTE</small></span>
+        <span class="brand-logo-frame"><img class="brand-logo" src="assets/images/logo-zero-grau.png" alt="" width="72" height="72"></span>
+        <span class="brand-name">ZERO GRAU<small>LANCHONETE & RESTAURANTE</small></span>
       </a>
       <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Abrir menu"><span></span><span></span><span></span></button>
       <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
@@ -52,7 +55,7 @@
       <button class="button button-dark header-order" data-open-order>Montar pedido <span aria-hidden="true">↗</span></button>
     </div>
   </header>
-  
+
   <main id="conteudo">
     <section class="hero" id="inicio">
       <div class="hero-grid-bg" aria-hidden="true"></div>
@@ -72,10 +75,7 @@
         </div>
         <div class="hero-visual" aria-label="Ilustração demonstrativa de uma refeição">
           <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-          <div class="hero-tag tag-top"><span class="tag-icon">✦</span><span>
-            <b>Do seu jeito</b>
-            <small>Peça com praticidade</small>
-          </span></div>
+          <div class="hero-tag tag-top"><span class="tag-icon">✦</span><span><b>Do seu jeito</b><small>Peça com praticidade</small></span></div>
           <div class="food-stage">
             <div class="food-shadow"></div>
             <div class="food-plate"><div class="plate-rim"><div class="plate-food"><div class="food-rice"></div><div class="food-protein"></div><div class="food-greens"></div><div class="food-garnish garnish-a"></div><div class="food-garnish garnish-b"></div></div></div></div>
@@ -84,7 +84,7 @@
             <div class="food-spark spark-a">✦</div><div class="food-spark spark-b">✳</div>
           </div>
           <div class="hero-tag tag-bottom"><span class="clock-icon">◷</span><span><b>11h às 14h</b><small>Período de entregas</small></span></div>
-          <div class="visual-note">VISUAL ILUSTRATIVO DO PROTÓTIPO</div>
+          <div class="visual-note">ELEMENTOS VISUAIS DEMONSTRATIVOS</div>
         </div>
       </div>
       <div class="hero-bottom-line"><div class="container hero-bottom-inner"><span>ATENDIMENTO DE SEGUNDA A SÁBADO</span><span class="bottom-divider"></span><span>DOMINGO: FECHADO</span><span class="bottom-scroll">ROLE PARA DESCOBRIR <b>↓</b></span></div></div>
@@ -99,22 +99,15 @@
         <div class="service-grid">
           <button class="service-card service-delivery" data-mode="delivery">
             <span class="service-number">01 / DELIVERY</span><span class="service-art art-delivery">⌂<i>✦</i></span>
-            <span class="service-card-title">Receber em casa</span>
-            <span class="service-card-desc">Informe o endereço, a região e o horário que deseja receber.</span>
-            <span class="service-link">Montar pedido <b>↗</b></span>
+            <span class="service-card-title">Receber em casa</span><span class="service-card-desc">Informe o endereço, a região e o horário que deseja receber.</span><span class="service-link">Montar pedido <b>↗</b></span>
           </button>
           <button class="service-card service-pickup" data-mode="pickup">
             <span class="service-number">02 / RETIRADA</span><span class="service-art art-pickup">▣<i>✦</i></span>
-            <span class="service-card-title">Buscar na Zero Grau</span>
-            <span class="service-card-desc">Escolha os produtos e indique quando pretende passar para retirar.</span>
-            <span class="service-link">Montar pedido <b>↗</b></span>
+            <span class="service-card-title">Buscar na Zero Grau</span><span class="service-card-desc">Escolha os produtos e indique quando pretende passar para retirar.</span><span class="service-link">Montar pedido <b>↗</b></span>
           </button>
           <button class="service-card service-dinein" data-mode="dinein">
-            <span class="service-number">03 / RESTAURANTE</span>
-            <span class="service-art art-dinein">⌁<i>✦</i></span>
-            <span class="service-card-title">Consumir no local</span>
-            <span class="service-card-desc">Antecipe porções e refeições ou solicite uma reserva de mesa.</span>
-            <span class="service-link">Fazer solicitação <b>↗</b></span>
+            <span class="service-number">03 / RESTAURANTE</span><span class="service-art art-dinein">⌁<i>✦</i></span>
+            <span class="service-card-title">Consumir no local</span><span class="service-card-desc">Antecipe porções e refeições ou solicite uma reserva de mesa.</span><span class="service-link">Fazer solicitação <b>↗</b></span>
           </button>
         </div>
       </div>
@@ -124,7 +117,7 @@
       <div class="container">
         <div class="menu-head">
           <div><span class="section-kicker">FEITO PARA ESCOLHER</span><h2>Um cardápio para<br><em>abrir o apetite.</em></h2></div>
-          <div class="menu-head-note"><span class="demo-label">CARDÁPIO DEMONSTRATIVO</span><p>Os nomes, imagens e valores abaixo são exemplos de interface. O cardápio oficial será inserido após conferência com a Zero Grau.</p></div>
+          <div class="menu-head-note"><span class="demo-label">PROTÓTIPO · INFORMAÇÕES EM CONFERÊNCIA</span><p>As bebidas e seus preços foram transcritos da arte enviada. Os demais produtos demonstrativos estão identificados nos próprios cartões e precisam ser substituídos pelo cardápio completo confirmado.</p></div>
         </div>
         <section class="saturday-feature" aria-labelledby="saturdayFeatureTitle">
           <div class="saturday-feature-copy">
@@ -140,6 +133,24 @@
             <figcaption>Arte do cardápio enviada pela Zero Grau.</figcaption>
           </figure>
         </section>
+
+        <section class="beverage-feature" aria-labelledby="beverageFeatureTitle">
+          <div class="beverage-feature-copy">
+            <span class="beverage-kicker">REFRIGERANTES, ÁGUAS & TÔNICA</span>
+            <h3 id="beverageFeatureTitle">Seu refri<br><em>preferido.</em></h3>
+            <p>O cardápio de bebidas da Zero Grau em diferentes volumes. Escolha a opção no cardápio e adicione ao seu pedido.</p>
+            <div class="beverage-volume-list" aria-label="Volumes disponíveis no cardápio enviado">
+              <span>200 ml</span><span>350 ml</span><span>600 ml</span><span>1 litro</span><span>2 litros</span><span>Águas & tônica</span>
+            </div>
+            <button class="button button-accent" type="button" data-category="Bebidas">Ver todas as bebidas <span aria-hidden="true">↗</span></button>
+            <small class="beverage-confirm-note">Valores transcritos da arte enviada. Confirme atualizações de preços e disponibilidade antes da publicação comercial.</small>
+          </div>
+          <figure class="beverage-poster">
+            <img src="assets/images/cardapio-bebidas.webp" alt="Cardápio visual da Zero Grau com refrigerantes de 200 ml, 350 ml, 600 ml, 1 litro e 2 litros, além de água e água tônica." loading="lazy" width="1026" height="1533">
+            <figcaption>Arte do cardápio de bebidas fornecida pela Zero Grau.</figcaption>
+          </figure>
+        </section>
+
         <div class="menu-toolbar">
           <div class="category-list" id="categoryList" role="group" aria-label="Filtrar categorias">
             <button class="category-chip active" data-category="Todos">Todos</button>
@@ -208,7 +219,7 @@
 
   <footer class="site-footer" id="contato">
     <div class="container footer-main">
-      <div class="footer-brand"><a class="brand brand-footer" href="#topo"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">ZERO<span>GRAU</span><small>LANCHONETE & RESTAURANTE</small></span></a><p>Uma experiência de atendimento simples, organizada e do seu jeito.</p></div>
+      <div class="footer-brand"><a class="brand brand-footer" href="#topo"><span class="brand-logo-frame"><img class="brand-logo" src="assets/images/logo-zero-grau.png" alt="" width="72" height="72"></span><span class="brand-name">ZERO GRAU<small>LANCHONETE & RESTAURANTE</small></span></a><p>Uma experiência de atendimento simples, organizada e do seu jeito.</p></div>
       <div class="footer-column"><b>NAVEGUE</b><a href="#cardapio">Cardápio</a><a href="#como-pedir">Como pedir</a><a href="#restaurante">Restaurante</a><a href="#duvidas">Dúvidas frequentes</a></div>
       <div class="footer-column"><b>ATENDIMENTO</b><span>Segunda a sábado</span><span>Entregas: 11h às 14h</span><span>Domingo: fechado</span><button class="footer-link" data-open-order>Montar solicitação ↗</button></div>
       <div class="footer-column"><b>INFORMAÇÕES</b><button class="footer-link" data-policy="privacy">Privacidade</button><button class="footer-link" data-policy="terms">Condições de atendimento</button><button class="footer-link" data-policy="cancellation">Cancelamentos e reembolsos</button><span class="pending-info">Endereço e telefone oficial pendentes de cadastro.</span></div>
@@ -246,11 +257,7 @@
   </div>
 
   <div class="modal-backdrop" id="policyModal" hidden>
-    <section class="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policyTitle"><div class="modal-topbar"><div><span class="section-kicker">INFORMAÇÕES</span>
-      <h2 id="policyTitle">Informações <em>importantes.</em></h2></div><button class="icon-button" data-close-policy aria-label="Fechar">×</button></div>
-      <div id="policyContent" class="policy-content"></div>
-      <div class="policy-bottom"><button class="button button-dark" data-close-policy>Entendi</button></div>
-    </section>
+    <section class="policy-modal" role="dialog" aria-modal="true" aria-labelledby="policyTitle"><div class="modal-topbar"><div><span class="section-kicker">INFORMAÇÕES</span><h2 id="policyTitle">Informações <em>importantes.</em></h2></div><button class="icon-button" data-close-policy aria-label="Fechar">×</button></div><div id="policyContent" class="policy-content"></div><div class="policy-bottom"><button class="button button-dark" data-close-policy>Entendi</button></div></section>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

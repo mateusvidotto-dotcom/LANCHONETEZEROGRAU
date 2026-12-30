@@ -1,0 +1,10 @@
+ZERO GRAU — PROTÓTIPO PREMIUM
+
+1. Extraia o ZIP.
+2. Abra a pasta no VS Code.
+3. Inicie um servidor estático local (ex.: Live Server) ou execute: python -m http.server 8000
+4. Acesse http://localhost:8000
+
+Este é um protótipo. Não usar dados reais de clientes. O número de WhatsApp configurado é apenas para teste. Os produtos alimentares que não foram fornecidos no cardápio real permanecem marcados como exemplos. Confirme nomes, preços e disponibilidade das bebidas antes de qualquer uso comercial.
+
+A versão comercial não deve ser hospedada no GitHub Pages; utilize hospedagem que permita expressamente sites comerciais.
