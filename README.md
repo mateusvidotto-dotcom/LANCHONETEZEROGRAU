@@ -86,3 +86,16 @@ O rascunho do formulário e do carrinho é guardado no `sessionStorage` da aba a
 Alimentos genéricos permanecem como exemplos demonstrativos. Bebidas e feijoada foram transcritas de artes e ainda precisam ser conferidas pela equipe. Não foram adicionados backend, pagamentos ou confirmação automática.
 
 Com Node.js 20+, execute \`npm run check\` e \`npm test\`. Esses testes não substituem validação manual de acessibilidade ou auditoria formal WCAG 2.2 AA.
+
+
+## Publicação comercial em hospedagem compatível
+
+Este repositório inclui `netlify.toml` para publicar o HTML/CSS/JavaScript da raiz sem etapa de compilação. Para preparar a publicação:
+
+1. Conecte o repositório GitHub à conta Netlify do estabelecimento.
+2. Selecione a branch `feat/zero-grau-auditoria-ux` para validar esta versão em uma URL de prévia.
+3. Deixe o comando de build vazio e o diretório de publicação como `.`.
+4. Revise a prévia e confirme os dados comerciais antes de definir a branch de produção.
+5. Mantenha a conta de hospedagem e o domínio sob controle do responsável pelo estabelecimento.
+
+A conexão e a autorização da conta Netlify são etapas externas que não foram realizadas por este repositório. O GitHub Pages não deve hospedar esta operação comercial, conforme os limites oficiais do próprio GitHub.
