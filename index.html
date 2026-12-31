@@ -50,6 +50,7 @@
         <a href="#cardapio">Cardápio</a>
         <a href="#como-pedir">Como pedir</a>
         <a href="#restaurante">Restaurante</a>
+        <a href="#localizacao">Localização</a>
         <a href="#duvidas">Dúvidas</a>
       </nav>
       <button class="button button-dark header-order" data-open-order>Montar pedido <span aria-hidden="true">↗</span></button>
@@ -191,9 +192,24 @@
       <div class="container hours-layout">
         <div><span class="section-kicker">PLANEJE SEU PEDIDO</span><h2>Horários de<br><em>atendimento.</em></h2><p>Você pode enviar uma solicitação antecipadamente. O horário desejado será conferido pela equipe.</p></div>
         <div class="hours-card">
-          <div class="hours-row"><span>Segunda a sábado</span><b>11h — 14h</b></div>
+          <div class="hours-row"><span>Delivery · segunda a sábado</span><b>11h — 14h</b></div>
           <div class="hours-row"><span>Domingo</span><b class="closed-text">Fechado</b></div>
-          <div class="hours-callout"><span>◷</span><p><b>Entregas a partir das 11h</b><small>Solicitações podem ser enviadas antes. Horário sujeito à confirmação.</small></p></div>
+          <div class="hours-callout"><span>◷</span><p><b>Retirada e consumo no local</b><small>Consulte a equipe sobre os horários dessas modalidades. O período de delivery não se aplica automaticamente a elas.</small></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="location-section section-pad" id="localizacao">
+      <div class="container location-layout">
+        <div class="location-copy">
+          <span class="section-kicker">VENHA CONHECER</span>
+          <h2>Estamos no<br><em>centro da cidade.</em></h2>
+          <p class="location-address">Av. Raposo Tavares, 1220 — Centro, Santo Inácio — PR, 86650-000.</p>
+          <a class="button button-dark" href="https://www.google.com/maps/search/?api=1&query=Av.+Raposo+Tavares,+1220,+Centro,+Santo+In%C3%A1cio,+PR,+86650-000" target="_blank" rel="noopener noreferrer">Abrir localização no Google Maps <span aria-hidden="true">↗</span></a>
+          <p class="location-note">Telefone e WhatsApp oficiais serão exibidos após confirmação direta com a equipe. O contato configurado no protótipo é apenas para testes.</p>
+        </div>
+        <div class="location-map">
+          <iframe title="Mapa da Lanchonete e Restaurante Zero Grau na Avenida Raposo Tavares, 1220, em Santo Inácio, Paraná" src="https://www.google.com/maps?q=Av.+Raposo+Tavares,+1220,+Centro,+Santo+In%C3%A1cio,+PR,+86650-000&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
       </div>
     </section>
@@ -220,9 +236,9 @@
   <footer class="site-footer" id="contato">
     <div class="container footer-main">
       <div class="footer-brand"><a class="brand brand-footer" href="#topo"><span class="brand-logo-frame"><img class="brand-logo" src="assets/images/logo-zero-grau.png" alt="" width="72" height="72"></span><span class="brand-name">ZERO GRAU<small>LANCHONETE & RESTAURANTE</small></span></a><p>Uma experiência de atendimento simples, organizada e do seu jeito.</p></div>
-      <div class="footer-column"><b>NAVEGUE</b><a href="#cardapio">Cardápio</a><a href="#como-pedir">Como pedir</a><a href="#restaurante">Restaurante</a><a href="#duvidas">Dúvidas frequentes</a></div>
+      <div class="footer-column"><b>NAVEGUE</b><a href="#cardapio">Cardápio</a><a href="#como-pedir">Como pedir</a><a href="#restaurante">Restaurante</a><a href="#localizacao">Localização</a><a href="#duvidas">Dúvidas frequentes</a></div>
       <div class="footer-column"><b>ATENDIMENTO</b><span>Segunda a sábado</span><span>Entregas: 11h às 14h</span><span>Domingo: fechado</span><button class="footer-link" data-open-order>Montar solicitação ↗</button></div>
-      <div class="footer-column"><b>INFORMAÇÕES</b><button class="footer-link" data-policy="privacy">Privacidade</button><button class="footer-link" data-policy="terms">Condições de atendimento</button><button class="footer-link" data-policy="cancellation">Cancelamentos e reembolsos</button><span class="pending-info">Endereço e telefone oficial pendentes de cadastro.</span></div>
+      <div class="footer-column"><b>INFORMAÇÕES</b><button class="footer-link" data-policy="privacy">Privacidade</button><button class="footer-link" data-policy="terms">Condições de atendimento</button><button class="footer-link" data-policy="cancellation">Cancelamentos e reembolsos</button><span class="pending-info">Telefone e WhatsApp oficiais aguardam confirmação da equipe.</span></div>
     </div>
     <div class="container footer-bottom"><span>© <span id="year"></span> Zero Grau · Protótipo demonstrativo</span><span>Desenvolvido para validação da experiência digital.</span></div>
   </footer>
@@ -261,6 +277,9 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/config.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/availability.js" defer></script>
   <script src="js/app.js" defer></script>
 </body>
 </html>

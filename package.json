@@ -1,0 +1,1 @@
+{"name":"zero-grau-prototype","version":"1.0.0","private":true,"scripts":{"check":"node --check js/config.js && node --check js/products.js && node --check js/availability.js && node --check js/app.js","test":"node --test"},"engines":{"node":">=20"}}

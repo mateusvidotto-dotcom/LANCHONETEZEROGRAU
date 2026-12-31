@@ -1,60 +1,9 @@
 'use strict';
 
 // Configuração demonstrativa. Substituir somente após validação pela empresa.
-const CONFIG = {
-  businessName: 'Zero Grau',
-  whatsappNumber: '554497112514', // Número fornecido para TESTE do protótipo; confirmar o formato antes da publicação.
-  address: '',
-  openingDays: [1, 2, 3, 4, 5, 6], // Segunda a sábado
-  deliveryStart: '11:00',
-  serviceEnd: '14:00',
-  fees: { santoInacio: 3, oasis: 5 },
-  demoMode: true
-};
+const CONFIG = window.ZERO_GRAU_CONFIG || {};
 
-const products = [
-  { id: 'marmita-a', name: 'Marmita do dia', category: 'Marmitex', description: 'Exemplo de composição de refeição individual. Conteúdo oficial a confirmar.', price: 24.90, emoji: '🍱', tone: 'tone-a' },
-  { id: 'refeicao-a', name: 'Prato executivo', category: 'Refeições', description: 'Exemplo de prato individual. Ingredientes e acompanhamentos a confirmar.', price: 29.90, emoji: '🍛', tone: 'tone-b' },
-  { id: 'porcao-a', name: 'Porção para compartilhar', category: 'Porções', description: 'Exemplo de porção. Tamanho e composição oficial a confirmar.', price: 32.00, emoji: '🍟', tone: 'tone-c' },
-  { id: 'lanche-a', name: 'Lanche da casa', category: 'Lanches', description: 'Exemplo ilustrativo de lanche. Ingredientes oficiais a confirmar.', price: 22.00, emoji: '🥪', tone: 'tone-d' },
-  { id: 'marmita-b', name: 'Marmita especial', category: 'Marmitex', description: 'Exemplo de opção de marmita. Disponibilidade a confirmar.', price: 27.90, emoji: '🍲', tone: 'tone-f' },
-  { id: 'feijoada-marmita-p', name: 'Marmitex de feijoada — P', category: 'Feijoada de sábado', description: 'Feijoada, arroz, couve refogada com bacon, banana frita, pernil assado e farofa. Tamanho pequeno.', price: 19.90, emoji: '🍲', tone: 'tone-a', menuSupplied: true, saturdayOnly: true },
-  { id: 'feijoada-marmita-m', name: 'Marmitex de feijoada — M', category: 'Feijoada de sábado', description: 'Feijoada, arroz, couve refogada com bacon, banana frita, pernil assado e farofa. Tamanho médio.', price: 24.90, emoji: '🍲', tone: 'tone-b', menuSupplied: true, saturdayOnly: true },
-  { id: 'feijoada-marmita-g', name: 'Marmitex de feijoada — G', category: 'Feijoada de sábado', description: 'Feijoada, arroz, couve refogada com bacon, banana frita, pernil assado e farofa. Tamanho grande.', price: 28.90, emoji: '🍲', tone: 'tone-c', menuSupplied: true, saturdayOnly: true },
-  { id: 'feijoada-pura', name: 'Feijoada pura', category: 'Feijoada de sábado', description: '1 marmitex grande com feijoada.', price: 32.90, emoji: '🥘', tone: 'tone-d', menuSupplied: true, saturdayOnly: true },
-  { id: 'kit-separadinho', name: 'Kit separadinho', category: 'Feijoada de sábado', description: '1 marmitex média de feijoada, 1 marmitex pequena de arroz branco e 4 minis de couve, farofa, banana frita e carne de porco.', price: 73.90, emoji: '🍱', tone: 'tone-e', menuSupplied: true, saturdayOnly: true },
-  { id: 'kit-tradicional-2-pecas', name: 'Kit tradicional — 2 peças', category: 'Feijoada de sábado', description: '1 marmitex grande de feijoada e 1 marmitex grande com arroz por baixo, couve, banana, farofa e carne de porco.', price: 54.90, emoji: '🍛', tone: 'tone-f', menuSupplied: true, saturdayOnly: true },
-  { id: 'pepsi-original-200', name: 'Pepsi Original — 200 ml', category: 'Bebidas', description: 'Pepsi Original, volume 200 ml. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 3.50, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'pepsi-black-200', name: 'Pepsi Black — 200 ml', category: 'Bebidas', description: 'Pepsi Black, volume 200 ml. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 3.50, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'guarana-original-200', name: 'Guaraná Antarctica Original — 200 ml', category: 'Bebidas', description: 'Guaraná Antarctica Original, volume 200 ml. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 3.50, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'guarana-zero-200', name: 'Guaraná Antarctica Zero — 200 ml', category: 'Bebidas', description: 'Guaraná Antarctica Zero, volume 200 ml. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 3.50, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'coca-cola-200', name: 'Coca-Cola — 200 ml', category: 'Bebidas', description: 'Coca-Cola, volume 200 ml. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 4.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'coca-zero-200', name: 'Coca-Cola Zero — 200 ml', category: 'Bebidas', description: 'Coca-Cola Zero, volume 200 ml. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 4.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'guarana-350', name: 'Guaraná Antarctica — 350 ml', category: 'Bebidas', description: 'Guaraná Antarctica, volume 350 ml. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 6.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'funada-tubaina-350', name: 'Funada Tubaina — 350 ml', category: 'Bebidas', description: 'Funada Tubaina, volume 350 ml. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 6.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'coca-cola-350', name: 'Coca-Cola — 350 ml', category: 'Bebidas', description: 'Coca-Cola, volume 350 ml. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 6.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'coca-zero-350', name: 'Coca-Cola Zero — 350 ml', category: 'Bebidas', description: 'Coca-Cola Zero, volume 350 ml. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 6.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'sprite-350', name: 'Sprite — 350 ml', category: 'Bebidas', description: 'Sprite, volume 350 ml. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 6.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'fanta-laranja-350', name: 'Fanta Laranja — 350 ml', category: 'Bebidas', description: 'Fanta Laranja, volume 350 ml. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 6.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'coca-cola-600', name: 'Coca-Cola — 600 ml', category: 'Bebidas', description: 'Coca-Cola, volume 600 ml. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 8.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'coca-zero-600', name: 'Coca-Cola Zero — 600 ml', category: 'Bebidas', description: 'Coca-Cola Zero, volume 600 ml. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 8.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'funada-tubaina-600', name: 'Funada Tubaina — 600 ml', category: 'Bebidas', description: 'Funada Tubaina, volume 600 ml. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 5.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'funada-tubaina-zero-600', name: 'Funada Tubaina Zero — 600 ml', category: 'Bebidas', description: 'Funada Tubaina Zero, volume 600 ml. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 5.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'coca-cola-1l', name: 'Coca-Cola — 1 litro', category: 'Bebidas', description: 'Coca-Cola, volume 1 litro. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 10.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'coca-zero-1l', name: 'Coca-Cola Zero — 1 litro', category: 'Bebidas', description: 'Coca-Cola Zero, volume 1 litro. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 10.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'coca-cola-2l', name: 'Coca-Cola — 2 litros', category: 'Bebidas', description: 'Coca-Cola, volume 2 litros. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 15.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'coca-zero-2l', name: 'Coca-Cola Zero — 2 litros', category: 'Bebidas', description: 'Coca-Cola Zero, volume 2 litros. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 15.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'pepsi-twist-black-2l', name: 'Pepsi Twist Black — 2 litros', category: 'Bebidas', description: 'Pepsi Twist Black, volume 2 litros. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 12.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'pepsi-tradicional-2l', name: 'Pepsi Tradicional — 2 litros', category: 'Bebidas', description: 'Pepsi Tradicional, volume 2 litros. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 12.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'pepsi-black-zero-2l', name: 'Pepsi Black Zero — 2 litros', category: 'Bebidas', description: 'Pepsi Black Zero, volume 2 litros. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 12.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'guarana-2l', name: 'Guaraná Antarctica — 2 litros', category: 'Bebidas', description: 'Guaraná Antarctica, volume 2 litros. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 12.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'guarana-zero-2l', name: 'Guaraná Antarctica Zero — 2 litros', category: 'Bebidas', description: 'Guaraná Antarctica Zero, volume 2 litros. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 12.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'rio-branco-abacaxi-2l', name: 'Rio Branco Abacaxi — 2 litros', category: 'Bebidas', description: 'Rio Branco Abacaxi, volume 2 litros. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 10.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'rio-branco-guarana-2l', name: 'Rio Branco Guaraná — 2 litros', category: 'Bebidas', description: 'Rio Branco Guaraná, volume 2 litros. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 10.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'agua-tonica-350', name: 'Água Tônica — 350 ml', category: 'Bebidas', description: 'Água Tônica, volume 350 ml. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 5.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'agua-gas-500', name: 'Água com gás — 500 ml', category: 'Bebidas', description: 'Água com gás, volume 500 ml. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 4.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-  { id: 'agua-sem-gas-500', name: 'Água sem gás — 500 ml', category: 'Bebidas', description: 'Água sem gás, volume 500 ml. Preço transcrito do cardápio de bebidas enviado pela Zero Grau; confirmar qualquer atualização antes da publicação.', price: 4.00, emoji: '🥤', tone: 'tone-e', menuSupplied: true },
-];
+const products = Array.isArray(window.ZERO_GRAU_PRODUCTS) ? window.ZERO_GRAU_PRODUCTS : [];
 
 const state = {
   category: 'Todos',
@@ -70,6 +19,36 @@ const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const money = value => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
+
+const DRAFT_KEY='zero-grau-prototype-draft-v1';
+let restoredDraftAvailable=false;
+const DRAFT_FIELDS=['customerName','desiredDate','desiredTime','region','street','number','neighborhood','complement','reference','payment','changeNeeded','changeFor','pickupNote','peopleCount','wantsTableDetail','dineNote'];
+function saveDraft(){
+  const data={version:1,savedAt:Date.now(),mode:state.mode,step:state.step,cart:state.cart.map(x=>({id:x.id,qty:x.qty})),form:{}};
+  DRAFT_FIELDS.forEach(k=>{if(typeof state.form[k]==='string')data.form[k]=state.form[k].slice(0,500);});
+  try{sessionStorage.setItem(DRAFT_KEY,JSON.stringify(data));}catch(e){console.warn('Rascunho não salvo nesta sessão.',e);}
+}
+function restoreDraft(){
+  try{
+    const raw=sessionStorage.getItem(DRAFT_KEY);if(!raw)return;
+    const data=JSON.parse(raw);
+    if(!data||data.version!==1||!Number.isFinite(data.savedAt)||Date.now()-data.savedAt>43200000){sessionStorage.removeItem(DRAFT_KEY);return;}
+    state.mode=['delivery','pickup','dinein'].includes(data.mode)?data.mode:'';
+    state.step=state.mode&&Number.isInteger(data.step)?Math.max(0,Math.min(2,data.step)):0;
+    const catalog=new Map(products.map(x=>[x.id,x]));
+    state.cart=Array.isArray(data.cart)?data.cart.slice(0,100).flatMap(x=>{const p=catalog.get(x&&x.id),q=Number(x&&x.qty);return p&&Number.isInteger(q)&&q>0&&q<=99?[{...p,qty:q}]:[]}):[];
+    state.form={};
+    if(data.form&&typeof data.form==='object')DRAFT_FIELDS.forEach(k=>{if(typeof data.form[k]==='string')state.form[k]=data.form[k].slice(0,500);});
+    restoredDraftAvailable=true;
+  }catch(e){try{sessionStorage.removeItem(DRAFT_KEY);}catch{}console.warn('Rascunho não recuperado.',e);}
+}
+function syncDraftFromForm(){
+  const form=$('#detailsForm');if(!form)return;
+  const data=new FormData(form);
+  DRAFT_FIELDS.forEach(k=>{if(form.querySelector('[name="'+k+'"]'))state.form[k]=String(data.get(k)||'').trim().slice(0,500);});
+  saveDraft();
+}
+
 
 function initWelcomeIntro() {
   const screen = $('#welcomeScreen');
@@ -145,7 +124,8 @@ function updateCartUI() {
   $('#cartSubtotal').textContent = money(cartSubtotal());
   const container = $('#cartItems');
   if (!state.cart.length) {
-    container.innerHTML = '<div class="cart-empty"><span>▢</span>Seu pedido ainda está vazio.<br>Escolha algum produto do cardápio.</div>';
+    container.innerHTML = '<div class="cart-empty"><span aria-hidden="true">▢</span>Seu pedido ainda está vazio.<br>Escolha algum produto do cardápio.</div>';
+    saveDraft();
     return;
   }
   container.innerHTML = state.cart.map(item => `
@@ -154,6 +134,7 @@ function updateCartUI() {
       <div><h4>${escapeHTML(item.name)}</h4><small>${money(item.price)} · ${item.menuSupplied ? 'conforme cardápio enviado' : 'valor demonstrativo'}</small><div class="quantity-control"><button data-qty="${item.id}" data-delta="-1" aria-label="Diminuir quantidade">−</button><span>${item.qty}</span><button data-qty="${item.id}" data-delta="1" aria-label="Aumentar quantidade">+</button></div></div>
       <div><div class="cart-item-price">${money(item.price * item.qty)}</div><button class="remove-item" data-remove="${item.id}">Remover</button></div>
     </div>`).join('');
+  saveDraft();
 }
 
 function addProduct(id) {
@@ -185,10 +166,19 @@ function closeCart() {
 }
 
 function openOrder(mode = '') {
-  if (mode) state.mode = mode;
-  else state.mode = '';
-  state.step = 0;
-  state.form = {};
+  if (mode && modeLabels[mode]) {
+    if (state.mode && state.mode !== mode) state.form = {};
+    state.mode = mode;
+    state.step = 0;
+    restoredDraftAvailable = false;
+  } else if (restoredDraftAvailable) {
+    restoredDraftAvailable = false;
+  } else {
+    state.mode = '';
+    state.step = 0;
+    state.form = {};
+  }
+  saveDraft();
   $('#orderModal').hidden = false;
   document.body.classList.add('modal-open');
   renderOrderStep();
@@ -235,15 +225,18 @@ function renderProductsStep(content, footer) {
     <div class="flow-step-label">ETAPA 1 DE 3 · PRODUTOS</div><h3 class="flow-title">O que gostaria de pedir?</h3><p class="flow-description">Adicione produtos pelo cardápio da página ou confira sua seleção abaixo. Em uma reserva de mesa, os produtos podem ser opcionais.</p>
     <div class="review-card"><h4>Itens selecionados</h4><div class="review-items">${selectedItems}</div><div class="review-total"><span>Subtotal demonstrativo</span><b>${money(cartSubtotal())}</b></div></div>
     <div class="inline-alert info">Os itens e preços deste protótipo são exemplos, não representam o cardápio ou os valores oficiais da Zero Grau.</div>
-    ${state.mode === 'dinein' ? `<div class="form-field"><label class="radio-card"><input type="checkbox" id="wantsTable" ${state.form.wantsTable === false ? '' : 'checked'}> Também quero solicitar uma mesa.</label><span class="form-help">A disponibilidade da mesa será confirmada pela equipe.</span></div>` : ''}`;
+    ${state.mode === 'dinein' ? '<div class="inline-alert info">A escolha sobre solicitar uma mesa será feita na próxima etapa.</div>' : ''}`;
   footer.innerHTML = `<button class="back-step" data-back-mode>← Alterar modalidade</button><span class="modal-footer-note">Você poderá revisar tudo antes de enviar.</span><button class="button button-accent" data-next-step>Continuar <span>→</span></button>`;
 }
 
 function renderDetailsStep(content, footer) {
+  const isDelivery = state.mode === 'delivery';
+  const timeConstraints = isDelivery ? 'min="' + CONFIG.deliveryStart + '" max="' + CONFIG.deliveryEnd + '"' : '';
+  const timeHelp = isDelivery ? 'Para delivery: entre ' + CONFIG.deliveryStart + ' e ' + CONFIG.deliveryEnd + '. Horário sujeito à confirmação.' : 'Informe sua preferência. O horário desta modalidade será confirmado pela equipe.';
   const common = `
     <div class="form-field"><label for="customerName">Seu nome *</label><input id="customerName" name="customerName" autocomplete="name" placeholder="Como podemos chamar você?" value="${escapeHTML(state.form.customerName || '')}" required></div>
     <div class="form-field"><label for="desiredDate">Data desejada *</label><input id="desiredDate" name="desiredDate" type="date" value="${escapeHTML(state.form.desiredDate || todayISO())}" required><span class="form-help">Atendimento de segunda a sábado; domingo fechado.</span></div>
-    <div class="form-field"><label for="desiredTime">Horário desejado *</label><input id="desiredTime" name="desiredTime" type="time" min="11:00" max="14:00" step="60" value="${escapeHTML(state.form.desiredTime || '12:00')}" required><span class="form-help">Entre 11h e 14h. O horário solicitado depende de confirmação.</span></div>`;
+    <div class="form-field"><label for="desiredTime">Horário desejado *</label><input id="desiredTime" name="desiredTime" type="time" ${timeConstraints} step="60" value="${escapeHTML(state.form.desiredTime || '12:00')}" required><span class="form-help">${timeHelp}</span></div>`;
   let specific = '';
   if (state.mode === 'delivery') {
     specific = `
@@ -265,7 +258,7 @@ function renderDetailsStep(content, footer) {
   } else {
     specific = `
       <div class="form-field"><label for="peopleCount">Quantidade de pessoas *</label><input id="peopleCount" name="peopleCount" type="number" min="1" max="30" value="${escapeHTML(state.form.peopleCount || '2')}" required></div>
-      <div class="form-field full"><span class="field-label">Também deseja solicitar uma mesa?</span><div class="radio-row"><label class="radio-card"><input type="radio" name="wantsTableDetail" value="Sim" ${state.form.wantsTableDetail !== 'Não' ? 'checked' : ''}> Sim, gostaria de reservar</label><label class="radio-card"><input type="radio" name="wantsTableDetail" value="Não" ${state.form.wantsTableDetail === 'Não' ? 'checked' : ''}> Não, apenas antecipar produtos</label></div></div>
+      <div class="form-field full"><span class="field-label">Também deseja solicitar uma mesa? *</span><div class="radio-row"><label class="radio-card"><input type="radio" name="wantsTableDetail" value="Sim" ${state.form.wantsTableDetail === 'Sim' ? 'checked' : ''} required> Sim, gostaria de reservar</label><label class="radio-card"><input type="radio" name="wantsTableDetail" value="Não" ${state.form.wantsTableDetail === 'Não' ? 'checked' : ''} required> Não, apenas antecipar produtos</label></div></div>
       <div class="form-field full"><label for="dineNote">Observações (opcional)</label><textarea id="dineNote" name="dineNote" placeholder="Ex.: vamos chegar perto do horário escolhido...">${escapeHTML(state.form.dineNote || '')}</textarea></div>
       <div class="inline-alert info">A solicitação de mesa e o pedido antecipado dependem da confirmação da equipe.</div>`;
   }
@@ -309,30 +302,26 @@ function todayISO() {
 function captureForm() {
   const form = $('#detailsForm');
   if (!form) return true;
-  const data = new FormData(form);
-  for (const [key, value] of data.entries()) state.form[key] = String(value).trim();
-  if (state.mode === 'dinein') state.form.wantsTable = $('#wantsTable') ? $('#wantsTable').checked : true;
+  syncDraftFromForm();
   return validateForm();
 }
 
 function validateForm() {
-  const required = ['customerName', 'desiredDate', 'desiredTime'];
-  if (state.mode === 'delivery') required.push('region', 'street', 'number', 'neighborhood', 'payment');
-  if (state.mode === 'dinein') required.push('peopleCount');
-  const missing = required.find(key => !state.form[key]);
-  if (missing) { showToast('Preencha os campos obrigatórios para continuar.'); $(`[name="${missing}"]`)?.focus(); return false; }
-  if (!Number.isInteger(Number(state.form.peopleCount)) && state.mode === 'dinein') { showToast('Informe uma quantidade válida de pessoas.'); return false; }
-  if (state.mode === 'dinein' && Number(state.form.peopleCount) < 1) { showToast('A quantidade de pessoas deve ser maior que zero.'); return false; }
-  const date = new Date(`${state.form.desiredDate}T12:00:00`);
-  if (date.getDay() === 0) { showToast('Domingo está fechado. Escolha outro dia.'); $('#desiredDate')?.focus(); return false; }
-  if (state.cart.some(item => item.saturdayOnly) && date.getDay() !== 6) { showToast('A feijoada do cardápio é exclusiva de sábado. Escolha um sábado para continuar.'); $('#desiredDate')?.focus(); return false; }
-  if (date < new Date(`${todayISO()}T00:00:00`)) { showToast('Escolha uma data de hoje em diante.'); $('#desiredDate')?.focus(); return false; }
-  if (state.form.desiredTime < CONFIG.deliveryStart || state.form.desiredTime > CONFIG.serviceEnd) { showToast('Escolha um horário entre 11h e 14h.'); $('#desiredTime')?.focus(); return false; }
-  if (state.mode === 'delivery' && state.form.payment === 'Dinheiro' && state.form.changeNeeded === 'Sim' && !state.form.changeFor) { showToast('Informe para qual valor precisa de troco.'); $('#changeFor')?.focus(); return false; }
-  if (state.mode === 'delivery' && state.form.payment === 'Dinheiro' && !state.form.changeNeeded) { showToast('Informe se precisa de troco.'); $('input[name="changeNeeded"]')?.focus(); return false; }
+  const required=['customerName','desiredDate','desiredTime'];
+  if(state.mode==='delivery')required.push('region','street','number','neighborhood','payment');
+  if(state.mode==='dinein')required.push('peopleCount','wantsTableDetail');
+  const missing=required.find(k=>!state.form[k]);
+  if(missing){showToast('Preencha os campos obrigatórios para continuar.');$('[name="'+missing+'"]')?.focus();return false;}
+  if(state.mode==='dinein'&&(!Number.isInteger(Number(state.form.peopleCount))||Number(state.form.peopleCount)<1||Number(state.form.peopleCount)>30)){showToast('Informe uma quantidade inteira de pessoas entre 1 e 30.');$('#peopleCount')?.focus();return false;}
+  const schedule=window.ZERO_GRAU_AVAILABILITY.validateRequestSchedule({date:state.form.desiredDate,time:state.form.desiredTime,mode:state.mode,hasSaturdayOnly:state.cart.some(item=>item.saturdayOnly),now:new Date(),deliveryStart:CONFIG.deliveryStart,deliveryEnd:CONFIG.deliveryEnd});
+  if(!schedule.valid){showToast(schedule.message);$('#'+(schedule.field||'desiredDate'))?.focus();return false;}
+  if(state.mode==='delivery'&&state.form.payment==='Dinheiro'&&state.form.changeNeeded==='Sim'){
+    const digits=String(state.form.changeFor||'').replace(/\D/g,'');
+    if(!digits||Number(digits)<=0){showToast('Informe um valor válido para o troco.');$('#changeFor')?.focus();return false;}
+  }
+  if(state.mode==='delivery'&&state.form.payment==='Dinheiro'&&!state.form.changeNeeded){showToast('Informe se precisa de troco.');$('input[name="changeNeeded"]')?.focus();return false;}
   return true;
 }
-
 function deliveryFee() {
   if (state.form.region === 'santo') return CONFIG.fees.santoInacio;
   if (state.form.region === 'oasis') return CONFIG.fees.oasis;
@@ -358,15 +347,14 @@ function renderReviewStep(content, footer) {
     <div class="review-row"><span>Bairro / condomínio</span><b>${escapeHTML(state.form.neighborhood)}</b></div>
     ${state.form.complement ? `<div class="review-row"><span>Complemento</span><b>${escapeHTML(state.form.complement)}</b></div>` : ''}
     ${state.form.reference ? `<div class="review-row"><span>Referência</span><b>${escapeHTML(state.form.reference)}</b></div>` : ''}
-    <div class="review-row"><span>Taxa de entrega</span><b>${feeLabel}</b></div>
     <div class="review-row"><span>Pagamento</span><b>${escapeHTML(state.form.payment)}</b></div>
     ${state.form.payment === 'Dinheiro' ? `<div class="review-row"><span>Troco</span><b>${state.form.changeNeeded === 'Sim' ? `Para ${escapeHTML(state.form.changeFor)}` : 'Não precisa'}</b></div>` : ''}` : state.mode === 'pickup' ? '<div class="review-row"><span>Retirada</span><b>Na Zero Grau</b></div><div class="review-row"><span>Pagamento</span><b>A combinar com a equipe</b></div>' : `
     <div class="review-row"><span>Pessoas</span><b>${escapeHTML(state.form.peopleCount || 'Não informado')}</b></div>
-    <div class="review-row"><span>Solicitação de mesa</span><b>${escapeHTML(state.form.wantsTableDetail || (state.form.wantsTable === false ? 'Não' : 'Sim'))}</b></div>`;
+    <div class="review-row"><span>Solicitação de mesa</span><b>${escapeHTML(state.form.wantsTableDetail)}</b></div>`;
   content.innerHTML = `
     <div class="flow-step-label">ETAPA 3 DE 3 · REVISÃO</div><h3 class="flow-title">Confira antes de enviar.</h3><p class="flow-description">Veja se as informações estão corretas. A equipe ainda precisará confirmar disponibilidade, horário e valor final.</p>
     <div class="review-card"><h4>Cliente e atendimento</h4><div class="review-row"><span>Nome</span><b>${escapeHTML(state.form.customerName)}</b></div><div class="review-row"><span>Modalidade</span><b>${modeLabels[state.mode]}</b></div><div class="review-row"><span>Data desejada</span><b>${formattedDate(state.form.desiredDate)}</b></div><div class="review-row"><span>Horário desejado</span><b>${escapeHTML(state.form.desiredTime)}</b></div>${extra}</div>
-    <div class="review-card"><h4>Produtos</h4>${itemsHtml}<div class="review-total"><span>Subtotal demonstrativo</span><b>${money(subtotal)}</b></div>${state.mode === 'delivery' ? `<div class="review-row"><span>Taxa</span><b>${feeLabel}</b></div>` : ''}<div class="review-total"><span>Total estimado</span><b>${totalLabel}</b></div></div>
+    <div class="review-card"><h4>Produtos</h4>${itemsHtml}<div class="review-total"><span>Subtotal demonstrativo</span><b>${money(subtotal)}</b></div>${state.mode === 'delivery' ? `<div class="review-row"><span>Taxa de entrega</span><b>${feeLabel}</b></div>` : ''}<div class="review-total"><span>Total estimado</span><b>${totalLabel}</b></div></div>
     ${state.mode === 'dinein' && state.form.dineNote ? `<div class="review-row"><span>Observações</span><b>${escapeHTML(state.form.dineNote)}</b></div>` : ''}
     ${state.mode === 'pickup' && state.form.pickupNote ? `<div class="review-row"><span>Observações</span><b>${escapeHTML(state.form.pickupNote)}</b></div>` : ''}
     <div class="inline-alert">Esta é uma solicitação, não uma confirmação. A equipe responderá pelo WhatsApp após verificar os detalhes.</div>`;
@@ -389,7 +377,7 @@ function buildMessage() {
     lines.push('', 'RETIRADA', 'O cliente buscará o pedido na Zero Grau.', 'Pagamento: a combinar com a equipe.');
     if (f.pickupNote) lines.push(`Observações: ${f.pickupNote}`);
   } else {
-    lines.push('', 'RESTAURANTE', `Quantidade de pessoas: ${f.peopleCount || 'Não informado'}`, `Solicitar mesa: ${f.wantsTableDetail || (f.wantsTable === false ? 'Não' : 'Sim')}`);
+    lines.push('', 'RESTAURANTE', `Quantidade de pessoas: ${f.peopleCount || 'Não informado'}`, `Solicitar mesa: ${f.wantsTableDetail}`);
     if (f.dineNote) lines.push(`Observações: ${f.dineNote}`);
   }
   lines.push('', 'PRODUTOS');
@@ -472,7 +460,7 @@ document.addEventListener('click', event => {
   const mode = event.target.closest('[data-mode]');
   if (mode) { openOrder(mode.dataset.mode); return; }
   const chosenMode = event.target.closest('[data-choose-mode]');
-  if (chosenMode) { state.mode = chosenMode.dataset.chooseMode; state.step = 0; state.form = {}; renderOrderStep(); return; }
+  if (chosenMode) { state.mode = chosenMode.dataset.chooseMode; state.step = 0; state.form = {}; saveDraft(); renderOrderStep(); return; }
   if (event.target.closest('[data-open-order]')) { openOrder(); return; }
   if (event.target.closest('[data-close-modal]')) { closeOrder(); return; }
   if (event.target.closest('[data-close-message]')) { closeMessage(); return; }
@@ -484,12 +472,11 @@ document.addEventListener('click', event => {
   if (event.target === $('#orderModal')) { closeOrder(); return; }
   if (event.target === $('#messageModal')) { closeMessage(); return; }
   if (event.target === $('#policyModal')) { closePolicy(); return; }
-  if (event.target.closest('[data-back-mode]')) { state.mode = ''; state.step = 0; renderOrderStep(); return; }
+  if (event.target.closest('[data-back-mode]')) { state.mode = ''; state.step = 0; state.form = {}; saveDraft(); renderOrderStep(); return; }
   if (event.target.closest('[data-prev-step]')) { state.step = Math.max(0, state.step - 1); renderOrderStep(); return; }
   if (event.target.closest('[data-next-step]')) {
-    if (state.step === 0 && state.mode === 'dinein' && $('#wantsTable')) state.form.wantsTable = $('#wantsTable').checked;
     if (state.step === 1 && !captureForm()) return;
-    state.step = Math.min(2, state.step + 1); renderOrderStep(); return;
+    state.step = Math.min(2, state.step + 1); saveDraft(); renderOrderStep(); return;
   }
   if (event.target.closest('#showMessage')) { showMessageModal(); return; }
   if (event.target.closest('#copyMessage')) { copyMessage(); return; }
@@ -500,7 +487,9 @@ document.addEventListener('click', event => {
   }
 });
 
-$('#menuSearch').addEventListener('input', event => { state.query = event.target.value.trim(); renderProducts(); });
+$('#menuSearch').addEventListener('input', event => { state.query = event.target.value.trim().slice(0,100); saveDraft(); renderProducts(); });
+document.addEventListener('input', event => { if(event.target.closest('#detailsForm')) syncDraftFromForm(); });
+document.addEventListener('change', event => { if(event.target.closest('#detailsForm')) syncDraftFromForm(); });
 $('#mobileMenuToggle').addEventListener('click', () => {
   const nav = $('#mainNav');
   const isOpen = nav.classList.toggle('open');
@@ -511,6 +500,7 @@ $$('#mainNav a').forEach(link => link.addEventListener('click', () => {
   $('#mainNav').classList.remove('open'); $('#mobileMenuToggle').setAttribute('aria-expanded', 'false');
 }));
 $('#year').textContent = new Date().getFullYear();
+restoreDraft();
 initWelcomeIntro();
 renderProducts();
 updateCartUI();

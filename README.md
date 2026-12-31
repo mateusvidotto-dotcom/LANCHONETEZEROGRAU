@@ -57,7 +57,7 @@ Número configurado conforme informado para teste: `+55 44 9711-2514` (formato a
 - Cardápio completo e atualizado de alimentos, incluindo nomes, descrições, tamanhos, adicionais e preços.
 - Confirmação dos preços P/M/G da feijoada e correspondência das descrições dos kits.
 - Fotografias próprias dos alimentos e bebidas, caso a Zero Grau queira substituir as ilustrações e cartazes.
-- Endereço completo, número, CEP e link de localização (o endereço do Google foi indicado como referência correta, mas precisa ser inserido no arquivo de configuração quando estiver disponível).
+- Endereço de referência configurado no site: Av. Raposo Tavares, 1220 — Centro, Santo Inácio–PR, 86650-000. Confirmar o ponto exato diretamente com a equipe antes de uso comercial.
 - Confirmação da taxa e atendimento em Santa Inês.
 - Número oficial de contato e confirmação do número utilizado no teste.
 - Condições de pagamento para retirada e consumo no salão.
@@ -73,3 +73,29 @@ Os itens sem cardápio oficial completo permanecem exemplos claramente identific
 ## GitHub e publicação
 
 O código pode ser mantido em um repositório GitHub. Como o GitHub Pages não deve ser usado para hospedar um site comercial cujo objetivo seja facilitar pedidos/transações, esta versão é entregue para avaliação local e futura hospedagem em um serviço que autorize expressamente esse uso. Não publique uma operação comercial pelo GitHub Pages.
+
+
+## Evolução técnica (branch feat/zero-grau-auditoria-ux)
+
+Configuração pública, catálogo e regras de agenda ficam separados em \`js/config.js\`, \`js/products.js\` e \`js/availability.js\`. A interface permanece em HTML, CSS e JavaScript sem dependências de runtime.
+
+A janela de 11h–14h aplica-se somente ao delivery. Domingo permanece fechado; feijoada requer sábado; datas e horários passados são bloqueados. Retirada e consumo no local não herdam o horário do delivery e dependem de confirmação da equipe. A escolha de mesa é única e a taxa de entrega aparece uma vez na revisão.
+
+O rascunho do formulário e do carrinho é guardado no `sessionStorage` da aba atual, com expiração após 12 horas. Foi incluído mapa e link para a referência na Av. Raposo Tavares, 1220, Centro, Santo Inácio–PR. Telefone e WhatsApp oficiais permanecem pendentes; o número anterior segue exclusivo para teste.
+
+Alimentos genéricos permanecem como exemplos demonstrativos. Bebidas e feijoada foram transcritas de artes e ainda precisam ser conferidas pela equipe. Não foram adicionados backend, pagamentos ou confirmação automática.
+
+Com Node.js 20+, execute \`npm run check\` e \`npm test\`. Esses testes não substituem validação manual de acessibilidade ou auditoria formal WCAG 2.2 AA.
+
+
+## Publicação comercial em hospedagem compatível
+
+Este repositório inclui `netlify.toml` para publicar o HTML/CSS/JavaScript da raiz sem etapa de compilação. Para preparar a publicação:
+
+1. Conecte o repositório GitHub à conta Netlify do estabelecimento.
+2. Selecione a branch `feat/zero-grau-auditoria-ux` para validar esta versão em uma URL de prévia.
+3. Deixe o comando de build vazio e o diretório de publicação como `.`.
+4. Revise a prévia e confirme os dados comerciais antes de definir a branch de produção.
+5. Mantenha a conta de hospedagem e o domínio sob controle do responsável pelo estabelecimento.
+
+A conexão e a autorização da conta Netlify são etapas externas que não foram realizadas por este repositório. O GitHub Pages não deve hospedar esta operação comercial, conforme os limites oficiais do próprio GitHub.
