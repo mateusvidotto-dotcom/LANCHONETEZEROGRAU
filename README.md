@@ -73,3 +73,16 @@ Os itens sem cardápio oficial completo permanecem exemplos claramente identific
 ## GitHub e publicação
 
 O código pode ser mantido em um repositório GitHub. Como o GitHub Pages não deve ser usado para hospedar um site comercial cujo objetivo seja facilitar pedidos/transações, esta versão é entregue para avaliação local e futura hospedagem em um serviço que autorize expressamente esse uso. Não publique uma operação comercial pelo GitHub Pages.
+
+
+## Evolução técnica (branch feat/zero-grau-auditoria-ux)
+
+Configuração pública, catálogo e regras de agenda ficam separados em \`js/config.js\`, \`js/products.js\` e \`js/availability.js\`. A interface permanece em HTML, CSS e JavaScript sem dependências de runtime.
+
+A janela de 11h–14h aplica-se somente ao delivery. Domingo permanece fechado; feijoada requer sábado; datas e horários passados são bloqueados. Retirada e consumo no local não herdam o horário do delivery e dependem de confirmação da equipe. A escolha de mesa é única e a taxa de entrega aparece uma vez na revisão.
+
+O rascunho do formulário e do carrinho é guardado no \`sessionStorage\` da aba atual, com expiração após 12 horas. Foi incluído mapa e link para a referência na Av. Raposo Tavares, 1220, Centro, Santo Inácio–PR. Telefone e WhatsApp oficiais permanecem pendentes; o número anterior segue exclusivo para teste.
+
+Alimentos genéricos permanecem como exemplos demonstrativos. Bebidas e feijoada foram transcritas de artes e ainda precisam ser conferidas pela equipe. Não foram adicionados backend, pagamentos ou confirmação automática.
+
+Com Node.js 20+, execute \`npm run check\` e \`npm test\`. Esses testes não substituem validação manual de acessibilidade ou auditoria formal WCAG 2.2 AA.
