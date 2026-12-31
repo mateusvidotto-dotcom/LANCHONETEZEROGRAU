@@ -132,6 +132,7 @@ function updateCartUI() {
       <div><h4>${escapeHTML(item.name)}</h4><small>${money(item.price)} · ${item.menuSupplied ? 'conforme cardápio enviado' : 'valor demonstrativo'}</small><div class="quantity-control"><button data-qty="${item.id}" data-delta="-1" aria-label="Diminuir quantidade">−</button><span>${item.qty}</span><button data-qty="${item.id}" data-delta="1" aria-label="Aumentar quantidade">+</button></div></div>
       <div><div class="cart-item-price">${money(item.price * item.qty)}</div><button class="remove-item" data-remove="${item.id}">Remover</button></div>
     </div>`).join('');
+  saveDraft();
 }
 
 function addProduct(id) {
@@ -465,7 +466,6 @@ document.addEventListener('click', event => {
   if (event.target.closest('[data-back-mode]')) { state.mode = ''; state.step = 0; state.form = {}; saveDraft(); renderOrderStep(); return; }
   if (event.target.closest('[data-prev-step]')) { state.step = Math.max(0, state.step - 1); renderOrderStep(); return; }
   if (event.target.closest('[data-next-step]')) {
-    if (state.step === 0 && state.mode === 'dinein' && $('#wantsTable')) state.form.wantsTable = $('#wantsTable').checked;
     if (state.step === 1 && !captureForm()) return;
     state.step = Math.min(2, state.step + 1); saveDraft(); renderOrderStep(); return;
   }
