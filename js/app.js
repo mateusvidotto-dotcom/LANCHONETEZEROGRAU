@@ -21,6 +21,7 @@ const money = value => new Intl.NumberFormat('pt-BR', { style: 'currency', curre
 const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
 const DRAFT_KEY='zero-grau-prototype-draft-v1';
+let restoredDraftAvailable=false;
 const DRAFT_FIELDS=['customerName','desiredDate','desiredTime','region','street','number','neighborhood','complement','reference','payment','changeNeeded','changeFor','pickupNote','peopleCount','wantsTableDetail','dineNote'];
 function saveDraft(){
   const data={version:1,savedAt:Date.now(),mode:state.mode,step:state.step,cart:state.cart.map(x=>({id:x.id,qty:x.qty})),form:{}};
@@ -38,6 +39,7 @@ function restoreDraft(){
     state.cart=Array.isArray(data.cart)?data.cart.slice(0,100).flatMap(x=>{const p=catalog.get(x&&x.id),q=Number(x&&x.qty);return p&&Number.isInteger(q)&&q>0&&q<=99?[{...p,qty:q}]:[]}):[];
     state.form={};
     if(data.form&&typeof data.form==='object')DRAFT_FIELDS.forEach(k=>{if(typeof data.form[k]==='string')state.form[k]=data.form[k].slice(0,500);});
+    restoredDraftAvailable=true;
   }catch(e){try{sessionStorage.removeItem(DRAFT_KEY);}catch{}console.warn('Rascunho não recuperado.',e);}
 }
 function syncDraftFromForm(){
@@ -168,7 +170,14 @@ function openOrder(mode = '') {
     if (state.mode && state.mode !== mode) state.form = {};
     state.mode = mode;
     state.step = 0;
-  } else if (!state.mode) state.step = 0;
+    restoredDraftAvailable = false;
+  } else if (restoredDraftAvailable) {
+    restoredDraftAvailable = false;
+  } else {
+    state.mode = '';
+    state.step = 0;
+    state.form = {};
+  }
   saveDraft();
   $('#orderModal').hidden = false;
   document.body.classList.add('modal-open');
